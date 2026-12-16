@@ -13,6 +13,7 @@ ENV GEM_HOME=${WORKDIR}/gems
 COPY Gemfile* ${WORKDIR}/
 
 RUN apt-get update -q \
+    && env DEBIAN_FRONTEND=noninteractive apt-get install -q -y --only-upgrade libbrotli1 libfreetype6 \
     && env DEBIAN_FRONTEND=noninteractive apt-get install -q -y -f \
         build-essential \
         ca-certificates \
